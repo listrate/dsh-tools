@@ -32,9 +32,9 @@ FROM ${NODE_IMAGE}
 
 ARG TARGETARCH=amd64
 # Pinned DeepSeek Harness CLI version (published npm package).
-ARG DSH_VERSION=0.2.0-rc.2
-ARG MISE_VERSION=v2026.10.7
-ARG KUBECTL_VERSION=v1.37.1
+ARG DSH_VERSION=0.2.1-rc.5
+ARG MISE_VERSION=v2026.10.23
+ARG KUBECTL_VERSION=v1.37.2
 ARG KUBELOGIN_VERSION=v1.36.4
 
 # Debian bookworm ships glibc 2.36, which covers the GLIBC <= 2.28 floor the

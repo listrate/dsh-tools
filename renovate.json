@@ -7,7 +7,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["(^|/)Dockerfile$"],
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
       "description": "pinned @deepseek-ai/dsh version ARG",
       "matchStrings": ["ARG DSH_VERSION=(?<currentValue>[^\\s]+)"],
       "depNameTemplate": "@deepseek-ai/dsh",
@@ -16,29 +16,25 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["(^|/)Dockerfile$"],
-      "description": "kubectl release pin inside its download URL",
-      "matchStrings": [
-        "https://dl\\.k8s\\.io/release/(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)/bin/linux/\\$\\{ARCH\\}/kubectl"
-      ],
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "description": "kubectl version ARG used by the kubectl download URL",
+      "matchStrings": ["ARG KUBECTL_VERSION=(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)"],
       "depNameTemplate": "kubernetes/kubernetes",
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "semver"
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["(^|/)Dockerfile$"],
-      "description": "kubelogin release pin inside its download URL",
-      "matchStrings": [
-        "https://github\\.com/int128/kubelogin/releases/download/(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)/kubelogin_linux_\\$\\{ARCH\\}\\.zip"
-      ],
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "description": "kubelogin version ARG used by the kubelogin download URL",
+      "matchStrings": ["ARG KUBELOGIN_VERSION=(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)"],
       "depNameTemplate": "int128/kubelogin",
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "semver"
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["(^|/)Dockerfile$"],
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
       "description": "mise version ARG used by the mise download URL",
       "matchStrings": ["ARG MISE_VERSION=(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)"],
       "depNameTemplate": "jdx/mise",

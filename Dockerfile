@@ -32,10 +32,10 @@ FROM ${NODE_IMAGE}
 
 ARG TARGETARCH=amd64
 # Pinned DeepSeek Harness CLI version (published npm package).
-ARG DSH_VERSION=0.2.1-rc.5
-ARG MISE_VERSION=v2026.10.23
-ARG KUBECTL_VERSION=v1.37.2
-ARG KUBELOGIN_VERSION=v1.36.4
+ARG DSH_VERSION=0.2.2-rc.5
+ARG MISE_VERSION=v2026.12.4
+ARG KUBECTL_VERSION=v1.37.3
+ARG KUBELOGIN_VERSION=v1.36.5
 
 # Debian bookworm ships glibc 2.36, which covers the GLIBC <= 2.28 floor the
 # harness publishes Linux artifacts against. Alpine/musl is *not* a tested
